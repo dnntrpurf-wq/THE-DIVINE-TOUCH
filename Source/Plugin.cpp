@@ -292,16 +292,17 @@ Project DivineProcessor::snapshot() const {
 void DivineProcessor::applyFactory(int index) {
     if (index < 0 || index >= factoryPresetNames().size()) return;
     struct Fx { int type; float mix; std::vector<std::pair<int, float>> v; };
-    const std::vector<std::vector<Fx>> presets = {
+        const std::vector<std::vector<Fx>> presets = {
         { { Doubler, .25f, {} }, { Delay, .15f, {} }, { tdt::Reverb, .2f, {} } },
-        { { Pitch, .35f, { { 0, -12 } } }, { Doubler, .4f, {} }, { tdt::Reverb, .35f, { { 1, 4 }, { 3, .7f } } } },
-        { { Demon, 1, {} }, { tdt::Reverb, .15f, { { 1, 1.2f } } } },
-        { { Delay, .3f, { { 6, 3 }, { 1, .55f } } }, { tdt::Reverb, .5f, { { 0, .9f }, { 1, 6 }, { 2, 60 } } } },
-        { { Phone, 1, {} }, { Delay, .18f, {} } },
-        { { Doubler, .8f, { { 0, 18 }, { 2, 1 } } }, { tdt::Reverb, .12f, {} } },
-        { { Pitch, .2f, { { 0, -12 }, { 2, -2 } } }, { Delay, .25f, { { 6, 3 } } }, { tdt::Reverb, .35f, { { 1, 3.5f } } } },
-        { { Sidechain, 1, {} }, { tdt::Reverb, .2f, {} } },
-        { { Pitch, 1, { { 2, -1.5f } } }, { Doubler, .3f, {} }, { Delay, .2f, { { 6, 5 } } }, { tdt::Reverb, .22f, {} } } };
+        { { Pitch, .35f, { { 0, -12.f } } }, { Doubler, .4f, {} }, { tdt::Reverb, .35f, { { 1, 4.f }, { 3, .7f } } } },
+        { { Demon, 1.f, {} }, { tdt::Reverb, .15f, { { 1, 1.2f } } } },
+        { { Delay, .3f, { { 6, 3.f }, { 1, .55f } } }, { tdt::Reverb, .5f, { { 0, .9f }, { 1, 6.f }, { 2, 60.f } } } },
+        { { Phone, 1.f, {} }, { Delay, .18f, {} } },
+        { { Doubler, .8f, { { 0, 18.f }, { 2, 1.f } } }, { tdt::Reverb, .12f, {} } },
+        { { Pitch, .2f, { { 0, -12.f }, { 2, -2.f } } }, { Delay, .25f, { { 6, 3.f } } }, { tdt::Reverb, .35f, { { 1, 3.5f } } } },
+        { { Sidechain, 1.f, {} }, { tdt::Reverb, .2f, {} } },
+        { { Pitch, 1.f, { { 2, -1.5f } } }, { Doubler, .3f, {} }, { Delay, .2f, { { 6, 5.f } } }, { tdt::Reverb, .22f, {} } }
+    };
     undo.beginNewTransaction("Preset");
     setRegions({});
     for (int i = 0; i < kSlots; ++i) {
