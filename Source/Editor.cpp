@@ -604,7 +604,8 @@ void MainView::startExport(int what) {
         if (what == -1 || what == -2 || what == -3 || what == -5) j->items.push_back({ "DRY_ORIGINAL", StemMode::Dry, 0 });
         if (what == -2 || what == -3 || what == -4) j->items.push_back({ "FULL_PROCESSED", StemMode::Full, 0 });
         if ((what == -2 || what == -3 || what == -6) && customMask != 0) j->items.push_back({ "CUSTOM_CHAIN", StemMode::Chain, customMask });
-        j->done = [safe = juce::Component::SafePointer<MainView>(this)](const juce::String& t) { if (safe != nullptr) safe->say(t); };
+        juce::Component::SafePointer<MainView> safe(this);
+j->done = [safe](const juce::String& t) { if (safe != nullptr) safe->say(t); };
         auto* raw = j.get(); job = std::move(j); raw->launchThread();
     });
 }
